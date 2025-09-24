@@ -1,0 +1,16 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: 'mail-notifications'
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+
+receivers:
+  - name: 'mail-notifications'
+    email_configs:
+      - to: 'you@example.com'
+        from: 'alertmanager@monitor.mediaschool.local'
+        smarthost: 'localhost:25'
+        send_resolved: true
